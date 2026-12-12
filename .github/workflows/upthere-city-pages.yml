@@ -1,0 +1,31 @@
+# Rebuilds Up There's "When can I see the space station from <city>?" pages twice a day from fresh CelesTrak
+# orbits, so the times on the site stay current. Public data only; no secrets.
+name: Up There city pages
+on:
+  schedule:
+    - cron: "17 0,12 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: upthere-city-pages
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: .skyfield
+          key: skyfield-de421
+      - run: pip install skyfield==1.55
+      - run: mkdir -p .skyfield && cd .skyfield && python ../tools/upthere_city_pages.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/upthere
+          git diff --cached --quiet || git commit -m "Up There city pages: update passes" && git push
