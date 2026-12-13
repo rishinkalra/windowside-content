@@ -1,13 +1,15 @@
 {
  "schema": 1,
  "pack": "base-world",
- "version": "2026.11.25",
- "built": "2026-11-25T05:20:07Z",
+ "version": "2026.12.07",
+ "built": "2026-12-07T15:09:24Z",
  "softTTLDays": 60,
  "hardTTLDays": 365,
  "counts": {
   "pois": 11491,
-  "airports": 3245
+  "airports": 3245,
+  "stories": 296,
+  "people": 5925
  },
  "sources": [
   {
@@ -27,6 +29,15 @@
   {
    "name": "Windowside curated guides",
    "license": "CC BY 4.0"
+  },
+  {
+   "name": "Windowside place stories",
+   "license": "CC BY 4.0"
+  },
+  {
+   "name": "Wikidata",
+   "license": "CC0",
+   "url": "https://www.wikidata.org"
   }
  ],
  "files": [
@@ -176,14 +187,24 @@
    "size": 64220
   },
   {
+   "path": "people.json",
+   "sha256": "6625f22f4cc1221a6566ba165c0de842ec47c4d469a33830c53e10c70442abd9",
+   "size": 191432
+  },
+  {
    "path": "pois.json",
-   "sha256": "c6146b55e39b6b379e44e23bfaf259ad3f08a875c743b6d6ad63a5c47faa2e53",
-   "size": 2633066
+   "sha256": "2deac9ea7e2776d496df2e3070c80d94c0875461996d9b3e2911773c12f28b92",
+   "size": 2633084
+  },
+  {
+   "path": "stories.json",
+   "sha256": "fc70ac452cf4fd1676a3eb3ced5f13ec95e31b2ff2ede787cae3712b9dee8e4c",
+   "size": 239099
   },
   {
    "path": "style.json",
-   "sha256": "1e0751e10e7c3627a9b0ab45427ae6e74e0cd03ae92adb17696c48110680097e",
-   "size": 7266
+   "sha256": "9727eeedf964cd655baf62a4005f8411f6f422421f498e625e826a1589d28c63",
+   "size": 10024
   }
  ]
 }
